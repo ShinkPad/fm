@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from sklearn import preprocessing
 from torch.utils.data import Dataset, DataLoader
@@ -10,17 +11,19 @@ import pandas as pd
 from collections import Counter
 from utils.channel_list import *
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 class EEGDataset(Dataset):
     def __init__(self, args=None):
         self.dataset_name = args.dataset_name
         self.args = args
 
         if self.dataset_name == 'BNCI2014001-4':
-            X = np.load('./data/' + 'BNCI2014001' + '/X.npy')
-            y = np.load('./data/' + 'BNCI2014001' + '/labels.npy')
+            X = np.load(os.path.join(BASE_DIR, 'data', 'BNCI2014001', 'X.npy'))
+            y = np.load(os.path.join(BASE_DIR, 'data', 'BNCI2014001', 'labels.npy'))
         else:
-            X = np.load('./data/' + self.dataset_name + '/X.npy')
-            y = np.load('./data/' + self.dataset_name + '/labels.npy')
+            X = np.load(os.path.join(BASE_DIR, 'data', self.dataset_name, 'X.npy'))
+            y = np.load(os.path.join(BASE_DIR, 'data', self.dataset_name, 'labels.npy'))
         print("original data shape:", X.shape, "labels shape:", y.shape)
         if self.dataset_name == 'BNCI2014004':
             self.paradigm = 'MI'

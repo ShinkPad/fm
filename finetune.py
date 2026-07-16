@@ -1,5 +1,11 @@
 from datetime import datetime
 import argparse
+import os
+import sys
+# このスクリプトがあるフォルダ(MIRepNet)を最優先にして、他所のutils.pyと衝突しないようにする
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, BASE_DIR)
+
 from utils.utils import *
 
 def parse_args():
@@ -49,7 +55,7 @@ def parse_args():
                        help='Number of experiment repetitions')
     
     # Pretrained weights
-    parser.add_argument('--pretrain_path', default='./weight/MIRepNet.pth', 
+    parser.add_argument('--pretrain_path', default=os.path.join(BASE_DIR, 'weight', 'MIRepNet.pth'),
                        help='Path to pretrained model weights')
     
     return parser.parse_args()
@@ -64,8 +70,10 @@ if __name__ == '__main__':
     
     # Initialize logging
     experiment_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    log_dir = os.path.join(BASE_DIR, 'result', 'log')
+    os.makedirs(log_dir, exist_ok=True)
     log_file = open(
-        f"./result/log/{args.dataset_name}_{args.model_name}_{experiment_time}_log.txt", 
+        os.path.join(log_dir, f"{args.dataset_name}_{args.model_name}_{experiment_time}_log.txt"),
         'w'
     )
     

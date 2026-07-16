@@ -65,6 +65,11 @@ AlexMI_chn_names = ['Fpz', 'F7', 'F3', 'Fz', 'F4', 'F8', 'T7', 'C3', 'Cz', 'C4',
 
 AlexMI_chn_names = [x.upper() for x in AlexMI_chn_names]
 
+# しんくんのOpenBCI Ultracortex Mark IV (Cyton+Daisy, 16ch)
+# EXG Channel 0-15 の物理配置に対応(手書き電極図より確認済み)
+OpenBCI16_chn_names = ['FP1', 'FP2', 'C3', 'C4', 'P7', 'P8', 'O1', 'O2',
+                       'F7', 'F8', 'F3', 'F4', 'T7', 'T8', 'P3', 'P4']
+
 Dreyer_chn_names = [      
                             'F3',  'FZ',  'F4',  
              'FC5', 'FC3', 'FC1', 'FCZ', 'FC2', 'FC4', 'FC6',  

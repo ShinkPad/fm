@@ -8,7 +8,6 @@ import torch.nn.functional as F
 from torch import Tensor
 from einops import rearrange, reduce, repeat
 from einops.layers.torch import Rearrange, Reduce
-import wandb
 import math
 
 class PatchEmbedding(nn.Module):
@@ -186,7 +185,8 @@ class mlm_mask(nn.Module):
             cls_output = self.clshead(pooled)
             return pooled, cls_output
     def init_from_pretrained(self, pretrained_path, freeze_encoder=False, strict=True):
-        pretrained_dict = torch.load(pretrained_path)
+        map_location = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        pretrained_dict = torch.load(pretrained_path, map_location=map_location)
         
         model_dict = self.state_dict()
         

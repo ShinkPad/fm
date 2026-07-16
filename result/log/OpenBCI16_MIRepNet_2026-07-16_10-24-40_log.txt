@@ -1,0 +1,7 @@
+Starting Subject 0: Seed 666
+Seed: 666, Subject: 0, Epoch: 1
+Train Loss: 0.6878, Train Acc: 41.67%, Val Loss: 0.6158, Val Acc: 71.43%, LR: 0.000750
+Seed: 666, Subject: 0, Epoch: 2
+Train Loss: 0.5098, Train Acc: 83.33%, Val Loss: 0.5326, Val Acc: 82.14%, LR: 0.000250
+Seed: 666, Subject: 0, Epoch: 3
+Train Loss: 0.3264, Train Acc: 100.00%, Val Loss: 0.5141, Val Acc: 75.00%, LR: 0.000000

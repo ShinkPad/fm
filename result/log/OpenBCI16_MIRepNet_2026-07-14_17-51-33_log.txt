@@ -1,0 +1,21 @@
+Starting Subject 0: Seed 666
+Seed: 666, Subject: 0, Epoch: 1
+Train Loss: 0.6878, Train Acc: 41.67%, Val Loss: 0.6158, Val Acc: 71.43%, LR: 0.000976
+Seed: 666, Subject: 0, Epoch: 2
+Train Loss: 0.5195, Train Acc: 83.33%, Val Loss: 0.5152, Val Acc: 82.14%, LR: 0.000905
+Seed: 666, Subject: 0, Epoch: 3
+Train Loss: 0.2689, Train Acc: 100.00%, Val Loss: 0.4974, Val Acc: 75.00%, LR: 0.000794
+Seed: 666, Subject: 0, Epoch: 4
+Train Loss: 0.2379, Train Acc: 91.67%, Val Loss: 0.4159, Val Acc: 85.71%, LR: 0.000655
+Seed: 666, Subject: 0, Epoch: 5
+Train Loss: 0.0500, Train Acc: 100.00%, Val Loss: 0.4754, Val Acc: 67.86%, LR: 0.000500
+Seed: 666, Subject: 0, Epoch: 6
+Train Loss: 0.0244, Train Acc: 100.00%, Val Loss: 0.6512, Val Acc: 67.86%, LR: 0.000345
+Seed: 666, Subject: 0, Epoch: 7
+Train Loss: 0.1489, Train Acc: 91.67%, Val Loss: 0.6454, Val Acc: 67.86%, LR: 0.000206
+Seed: 666, Subject: 0, Epoch: 8
+Train Loss: 0.0139, Train Acc: 100.00%, Val Loss: 0.5753, Val Acc: 75.00%, LR: 0.000095
+Seed: 666, Subject: 0, Epoch: 9
+Train Loss: 0.0021, Train Acc: 100.00%, Val Loss: 0.5677, Val Acc: 89.29%, LR: 0.000024
+Seed: 666, Subject: 0, Epoch: 10
+Train Loss: 0.0037, Train Acc: 100.00%, Val Loss: 0.5789, Val Acc: 89.29%, LR: 0.000000

@@ -101,6 +101,8 @@ def process_and_replace_loader(loader,ischangechn,dataset):
             channels_names = AlexMI_chn_names
         elif dataset =='BNCI2015001':
             channels_names = BNCI2015001_chn_names
+        elif dataset == 'OpenBCI16':
+            channels_names = OpenBCI16_chn_names
         processed_data = pad_missing_channels_diff(processed_data,use_channels_names,channels_names)
         print("after processed：", processed_data.shape)
     new_dataset = TensorDataset(
@@ -172,12 +174,14 @@ def validate(model, val_loader, criterion, device):
 def run_experiment(args, log_file):
     """Run complete experiment pipeline with configurable hyperparameters"""
     # Set up experiment tracking
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # MIRepNet/
     now = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    log_filename = f"./result/log/{args.dataset_name}_{args.model_name}_{now}_log.txt"
-    csv_filename = f"./result/acc/{args.dataset_name}_{args.model_name}_{now}_results.csv"
-    
+    log_filename = os.path.join(base_dir, 'result', 'log', f"{args.dataset_name}_{args.model_name}_{now}_log.txt")
+    csv_filename = os.path.join(base_dir, 'result', 'acc', f"{args.dataset_name}_{args.model_name}_{now}_results.csv")
+
     # Create log file handler
     os.makedirs(os.path.dirname(log_filename), exist_ok=True)
+    os.makedirs(os.path.dirname(csv_filename), exist_ok=True)
     file_handler = open(log_filename, 'w')
     
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -189,7 +193,8 @@ def run_experiment(args, log_file):
         'BNCI2015001': 12,
         'BNCI2014004': 9,
         'BNCI2014001-4': 9,
-        'AlexMI': 8
+        'AlexMI': 8,
+        'OpenBCI16': 1
     }
     args.sub_num = dataset_subjects.get(args.dataset_name, 0)
     
@@ -304,8 +309,8 @@ def train_subject(args, subject, seed, device, log_file):
         # Log epoch results
         log_file.write(
             f"Seed: {seed}, Subject: {subject}, Epoch: {epoch+1}\n"
-            f"Train Loss: {train_loss:.4f}, Train Acc: {train_acc:.2%}, "
-            f"Val Loss: {val_loss:.4f}, Val Acc: {val_acc:.2%}, "
+            f"Train Loss: {train_loss:.4f}, Train Acc: {train_acc:.2f}%, "
+            f"Val Loss: {val_loss:.4f}, Val Acc: {val_acc:.2f}%, "
             f"LR: {curr_lr:.6f}\n"
         )
     
